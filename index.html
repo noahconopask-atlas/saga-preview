@@ -297,6 +297,12 @@ const P=[
  {n:'03',title:'Cruel Black Dove _ The Myth and the Sum',tag:'Music packaging',tile:'cbd-tile',fit:'cover',frames:[['cbd-1','Cruel Black Dove, The Myth and the Sum, black box set with white type, front'],['cbd-2','Cruel Black Dove box set, back cover with track list and credits']]},
  {n:'04',title:'New Ruin _ Slither',tag:'Music packaging',tile:'nr-1b-tile',fit:'cover',frames:[['nr-1b','New Ruin, Slither, record sleeve on a concrete ledge under a single light'],['nr-2','New Ruin, Slither, close detail of the sleeve edge and title type']]},
  {n:'',title:'New Ruin _ Website',tag:'Website',tile:'nrw-tile',fit:'cover',frames:[{site:'https://www.newruin.com/',poster:'nrw-1',alt:'New Ruin website, running live',film:'Live site',ar:'3/2'},['nrw-1','New Ruin website, title screen in dot-matrix type'],['nrw-10','New Ruin website, Journal Spreads page with scanned journal pages for sale'],['nrw-2','Poem code JP_092324 as a dot-matrix title card'],['nrw-3','Journal poem line, The words I say will be what is known'],['nrw-4','Terminal-style poem with typed lines and bitmap blocks'],['nrw-5','Poem lines in a field of scrambled characters, Let it go circled by hand'],['nrw-6','Poem lines with a running word count'],['nrw-7','Wall of repeating output lines'],['nrw-8','Feeling less groggy, not fully awake'],['nrw-9','Typed list with a crossed-out line and underlined words']]},
+ {n:'',title:'Salty Cat Entertainment _ Website',tag:'Identity & website',
+  desc:["Identity and website design for Salty Cat Entertainment, the owner-run production company in Annapolis, Maryland, behind Back Channel Fest.",
+   "The design draws on gig posters and screen printing, with heavy type set over flat color and engraved illustrations of Solo, the company cat. The site is currently in development."],
+  credits:[['Design','Noah Conopask'],['Client','Salty Cat Entertainment'],['Status','In development'],['Year','2026']],
+  tile:'sc-tile',fit:'cover',frames:[
+  ['sc-1','Salty Cat Entertainment homepage, The company behind Back Channel Fest in cut black type'],['sc-2','Back Channel Fest section in red type on yellow with an orange ring'],['sc-3','Booking the bands is part of the job, with a pink subhead'],['sc-4','Partners, Artists, Investors in black type on orange'],['sc-5','Meet Solo, with four engraved cat illustrations on pink'],['sc-6','Salty Cat logo of a cat clawing a guitar, over Come talk to us in red']]},
  {n:'05',title:'Arctic Hospital _ Citystream',tag:'Music promo',
   desc:["Art direction, packaging, custom typography and an accompanying music visualizer for Narita Records.",
    "For Arctic Hospital’s Citystream, Noah developed a visual world around the music through graphic design and moving image. The album artwork established its identity, while an accompanying experimental art film expanded that world through motion.",
@@ -330,7 +336,7 @@ const P=[
  {n:'11',title:'Logos',tag:'Brand identity',tile:'logo-nr',fit:'cover',frames:[['logo-nr','New Ruin logo'],['logos','noah.tv logomark usage guidelines'],['logo-absorber','Absorber wordmark'],['logo-leaf','Three-leaf mark'],['logo-noahtv','noah.tv logomark'],['logo-narita','Narita Records wordmark'],['logo-totality','Totality wordmark']]},
  {n:'12',title:'Merck Records _ Label Sleeve',tag:'Vinyl packaging',tile:'merck-tile',fit:'cover',frames:[['merck-1','Merck Records 12-inch sleeve, hand-drawn line work with a blue logo, front']]}
 ].map((p,i)=>({...p,n:String(i+1).padStart(2,'0'),frames:p.frames.map(f=>Array.isArray(f)?{src:I(f[0]),alt:f[1]}:{vimeo:f.vimeo||f.site,site:f.site,src:I(f.poster),alt:f.alt,film:f.film,ar:f.ar})}));
-const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,'narrow'],[9,10,11,12,'narrow']];
+const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,12,13,'narrow']];
 const $=id=>document.getElementById(id);
 const tt=t=>t.split(' _ ').map(x=>`<span class="nw">${esc(x)}</span>`).join(' _ ');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
