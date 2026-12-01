@@ -178,7 +178,7 @@ body.screening{overflow:hidden}
 <section id="viewer" aria-label="Featured project">
 <div class="vbar">
 <button type="button" class="icon" id="prev" aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
-<span class="count">Projects ( <span id="counter">01 / 13</span> )</span>
+<span class="count">Projects ( <span id="counter">01 / 17</span> )</span>
 <button type="button" class="icon" id="next" aria-label="Next project"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
 </div>
 <div class="stage" id="stage"></div>
@@ -319,6 +319,21 @@ const P=[
   tile:'absorber-hi',fit:'contain',frames:[
   ['ab-1-title','Absorber main title over a dark desert horizon at sunrise'],['ab-2-sheet','End title sequence, contact sheet of all credit cards'],['ab-3-written','Written, directed and scored by Noah Conopask'],['ab-4-cast','Cast credit: Grant Narasin, Annika Ross'],['ab-5-dop','Director of photography Eric Ulbrich'],['ab-6-aerials','Aerials provided by Lithium Aerials, pilot Aaron Cohan'],['ab-7-pas','Production assistants credit'],['ab-8-track','Opening track The Siren by New Ruin'],['ab-9-pillage','A Pillage Corp production']]},
  {n:'08',title:'Totality',tag:'Film identity & main titles',tile:'tot-1-tile',fit:'cover',frames:[['tot-1','Totality title over a total solar eclipse'],['logo-totality','Totality wordmark']]},
+ {n:'',title:'Bullish _ We Are Bullish',tag:'Brand film',
+  desc:["Brand film for Bullish, directed by Noah Conopask.",
+   "Noah turned Wall Street into a cyberpunk Western, with cowboys on horseback in the streets of Manhattan. The film keeps to one narrow palette of steel blue and teal from the first frame to the last."],
+  credits:[['Director','Noah Conopask'],['Client','Bullish'],['Film','We Are Bullish']],
+  tile:'bullish',fit:'contain',aspect:'16 / 9',frames:[{vimeo:'1143969251',poster:'bullish',alt:'Bullish, We Are Bullish, masked riders on horseback in a smoky Manhattan street',film:'We Are Bullish'}]},
+ {n:'',title:'ASICS _ Win the Long Run',tag:'Commercial',
+  desc:["Commercial for ASICS, directed by Noah Conopask.",
+   "Win the Long Run explores endurance through the physical and psychological experience of running, letting effort and repetition carry the story. Much of it is shot through water and glass, with the city and the shoreline at the edges of the frame."],
+  credits:[['Director','Noah Conopask'],['Client','ASICS'],['Film','Win the Long Run'],['Press','Little Black Book'],['Year','2019']],
+  tile:'asics',fit:'contain',aspect:'16 / 9',frames:[{vimeo:'354900778',poster:'asics',alt:'ASICS, Win the Long Run, a running shoe sole seen from below through splashing water',film:'Win the Long Run'}]},
+ {n:'',title:'Nike _ Be Great',tag:'Commercial',
+  desc:["Commercial for Nike, made direct to client.",
+   "Noah directed and shot Be Great on his own, just him and a camera in the street with the runners. He worked directly with Nike, with no agency in between, which is how Saga works today."],
+  credits:[['Director','Noah Conopask'],['Camera','Noah Conopask'],['Client','Nike'],['Film','Be Great']],
+  tile:'nike',fit:'contain',aspect:'16 / 9',frames:[{vimeo:'65887524',poster:'nike',alt:'Nike, Be Great, three runners sprinting down a city street',film:'Be Great'}]},
  {n:'09',title:'Anders Ilar _ Nightwidth',tag:'Music packaging',
   desc:["Art direction, packaging design and custom typography for Narita Records.",
    "The name Nightwidth suggested a meeting of lunar forms and measurement. Noah developed custom lettering that felt like moon boulders cut into measured sections, combining rounded mass with the precise divisions of a ruler.",
@@ -336,7 +351,7 @@ const P=[
  {n:'11',title:'Logos',tag:'Brand identity',tile:'logo-nr',fit:'cover',frames:[['logo-nr','New Ruin logo'],['logo-absorber','Absorber wordmark'],['logo-leaf','Three-leaf mark'],['logo-noahtv','noah.tv logomark'],['logo-narita','Narita Records wordmark'],['logo-totality','Totality wordmark'],['logo-saltycat','Salty Cat Entertainment logo, a cat clawing through a guitar']]},
  {n:'12',title:'Merck Records _ Label Sleeve',tag:'Vinyl packaging',tile:'merck-tile',fit:'cover',frames:[['merck-1','Merck Records 12-inch sleeve, hand-drawn line work with a blue logo, front']]}
 ].map((p,i)=>({...p,n:String(i+1).padStart(2,'0'),frames:p.frames.map(f=>Array.isArray(f)?{src:I(f[0]),alt:f[1]}:{vimeo:f.vimeo||f.site,site:f.site,src:I(f.poster),alt:f.alt,film:f.film,ar:f.ar})}));
-const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,12,13,'narrow']];
+const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,'wide'],[12,13,14,15,16,'narrow']];
 const $=id=>document.getElementById(id);
 const tt=t=>t.split(' _ ').map(x=>`<span class="nw">${esc(x)}</span>`).join(' _ ');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
