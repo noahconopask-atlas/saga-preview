@@ -407,7 +407,12 @@ function renderRows(){
 function setCat(c,scroll){
  cat=CATKEYS.includes(c)?c:'';renderRows();
  history.replaceState(null,'',location.pathname+location.search+(cat?'#'+cat:''));
- if(scroll)$('index').scrollIntoView({behavior:'smooth',block:'start'});
+ if(cat){stopAuto();const h=catHits();if(h.length&&h[0]!==a)open(h[0],true,true);else $('viewer').scrollIntoView({behavior:'smooth',block:'start'});}
+}
+const catHits=()=>P.map((_,i)=>i).filter(i=>catsOf(P[i]).includes(cat));
+function stepCat(d){ // prev/next: stay inside the chosen category
+ if(!cat)return open(a+d);
+ const h=catHits(),k=h.indexOf(a);open(h[((k<0?(d>0?-1:0):k)+d+h.length)%h.length]);
 }
 renderRows();
 
@@ -526,10 +531,10 @@ function show(nf){ // change frame within project, with a short fade
  const st=$('stage');st.classList.add('swap');clearTimeout(swapT);
  swapT=setTimeout(()=>{f=nf;renderStage();markThumb();st.classList.remove('swap');},300);
 }
-function open(i,scroll){
+function open(i,scroll,noFilm){
  const st=$('stage');st.classList.add('swap');clearTimeout(swapT);
  swapT=setTimeout(()=>{a=(i+P.length)%P.length;f=0;renderCaption();renderThumbs();renderStage();st.classList.remove('swap');
-  if(P[a].frames[0].vimeo)setTimeout(()=>openFilm(a,0),scroll?500:150);},300);
+  if(!noFilm&&P[a].frames[0].vimeo)setTimeout(()=>openFilm(a,0),scroll?500:150);},300);
  if(scroll)$('viewer').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function home(){
@@ -551,8 +556,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.openfilm')){openFilm(a,f);return;}
  const th=e.target.closest('.th');if(th){const nf=+th.dataset.f;if(P[a].frames[nf].vimeo){show(nf);setTimeout(()=>openFilm(a,nf),320);}else show(nf);return;}
  if(e.target.closest('.still')){show((f+1)%P[a].frames.length);return;}
- if(e.target.closest('#prev'))open(a-1);
- else if(e.target.closest('#next'))open(a+1);
+ if(e.target.closest('#prev'))stepCat(-1);
+ else if(e.target.closest('#next'))stepCat(1);
  else if(e.target.closest('#tback'))$('thumbs').scrollBy({left:-$('thumbs').clientWidth*.8});
  else if(e.target.closest('#tfwd'))$('thumbs').scrollBy({left:$('thumbs').clientWidth*.8});
 });
