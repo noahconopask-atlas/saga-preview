@@ -208,6 +208,7 @@ body.screening{overflow:hidden}
 <button type="button" data-c="packaging" aria-pressed="false">Packaging</button>
 <button type="button" data-c="video" aria-pressed="false">Video</button>
 <button type="button" data-c="identity" aria-pressed="false">Identity</button>
+<button type="button" data-c="website" aria-pressed="false">Website</button>
 <button type="button" data-c="commercial" aria-pressed="false">Commercial</button>
 <button type="button" data-c="studies" aria-pressed="false">Studies</button>
 </div>
@@ -387,10 +388,10 @@ let a=START,f=0,frame=null,paused=false,swapT=null;
 // Work types for the filter above the grid. A project can sit in more than one.
 const CATS={
  'American Symphony':['titles','identity'],'The Company':['titles'],'Cruel Black Dove':['packaging'],'Bullish':['commercial'],
- 'New Ruin _ Website':['identity','studies'],'Salty Cat':['identity'],'Arctic Hospital':['packaging','video'],'Narita Records':['packaging','identity'],
+ 'New Ruin _ Website':['website','identity','studies'],'Salty Cat':['website','identity'],'Arctic Hospital':['packaging','video'],'Narita Records':['packaging','identity'],
  'Absorber':['titles','identity','studies'],'MISSIO':['video'],'New Ruin _ Slither':['packaging','studies'],'ASICS':['commercial'],
  "REV'IT!":['commercial'],'Anders Ilar':['packaging'],'Solomon Grey':['video'],'Totality':['titles','identity'],'Nike':['commercial'],
- 'Logos':['identity'],'Merck Records':['packaging','identity']};
+ 'Logos':['identity'],'Merck Records':['packaging']};
 const catsOf=p=>{for(const k in CATS)if(p.title.startsWith(k))return CATS[k];return[];};
 const CATKEYS=[...document.querySelectorAll('.cats button')].map(b=>b.dataset.c).filter(Boolean);
 let cat='';
