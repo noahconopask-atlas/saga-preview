@@ -98,6 +98,12 @@ nav .sub{color:var(--muted);margin-right:14px}
 .tl .t{font-weight:400;grid-column:1;text-wrap:balance}
 .nw{white-space:nowrap}
 .tl .g{color:var(--muted)}
+.cats{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:4px;margin-bottom:-20px}
+.cats button{padding:10px 0;color:var(--muted);transition:color .2s}
+.cats button:hover,.cats button[aria-pressed="true"]{color:var(--fg)}
+.cats button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+article.dim{opacity:.22;transition:opacity .3s}
+article.dim:hover{opacity:.7}
 .narrow .tl .g{grid-column:1 / -1}
 .wide .tl .g{grid-column:2;white-space:nowrap;padding-left:16px}
 @media (max-width:700px){.wide .tl .g{grid-column:1 / -1;padding-left:0;white-space:normal}}
@@ -196,6 +202,15 @@ body.screening{overflow:hidden}
 </section>
 
 <section id="index" aria-label="Index">
+<div class="cats" role="group" aria-label="Filter projects by type">
+<button type="button" data-c="" aria-pressed="true">Projects</button>
+<button type="button" data-c="titles" aria-pressed="false">Titles</button>
+<button type="button" data-c="packaging" aria-pressed="false">Packaging</button>
+<button type="button" data-c="video" aria-pressed="false">Video</button>
+<button type="button" data-c="identity" aria-pressed="false">Identity</button>
+<button type="button" data-c="commercial" aria-pressed="false">Commercial</button>
+<button type="button" data-c="studies" aria-pressed="false">Studies</button>
+</div>
 <div id="rows"></div>
 </section>
 
@@ -369,8 +384,31 @@ const VIMEO='https://player.vimeo.com';
 const START=Math.max(0,P.findIndex(p=>p.title.startsWith('Cruel Black Dove')));
 let a=START,f=0,frame=null,paused=false,swapT=null;
 
-$('rows').innerHTML=ROWS.map(r=>{const cls=r[r.length-1],ids=r.slice(0,-1),basis=cls==='wide'?440:240;
- return `<div class="row ${cls}">`+ids.map(i=>{const p=P[i];return `<article style="flex:1 1 ${basis}px;min-width:0"><button type="button" class="tile" data-i="${i}"><img loading="lazy" src="${I(p.tile)}" alt="${esc(p.frames[0].alt)}"><span class="tl"><span class="t">${tt(p.title)}</span><span class="g">${esc(p.tag)}</span></span></button></article>`;}).join('')+'</div>';}).join('');
+// Work types for the filter above the grid. A project can sit in more than one.
+const CATS={
+ 'American Symphony':['titles','identity'],'The Company':['titles'],'Cruel Black Dove':['packaging'],'Bullish':['commercial'],
+ 'New Ruin _ Website':['identity','studies'],'Salty Cat':['identity'],'Arctic Hospital':['packaging','video'],'Narita Records':['packaging','identity'],
+ 'Absorber':['titles','identity','studies'],'MISSIO':['video'],'New Ruin _ Slither':['packaging','studies'],'ASICS':['commercial'],
+ "REV'IT!":['commercial'],'Anders Ilar':['packaging'],'Solomon Grey':['video'],'Totality':['titles','identity'],'Nike':['commercial'],
+ 'Logos':['identity'],'Merck Records':['packaging','identity']};
+const catsOf=p=>{for(const k in CATS)if(p.title.startsWith(k))return CATS[k];return[];};
+const CATKEYS=[...document.querySelectorAll('.cats button')].map(b=>b.dataset.c).filter(Boolean);
+let cat='';
+function renderRows(){
+ const all=P.map((_,i)=>i),hit=cat?all.filter(i=>catsOf(P[i]).includes(cat)):all;
+ const order=cat?hit.concat(all.filter(i=>!hit.includes(i))):ROWS.flatMap(r=>r.slice(0,-1));
+ let k=0;
+ $('rows').innerHTML=ROWS.map(r=>{const cls=r[r.length-1],n=r.length-1,basis=cls==='wide'?440:240;
+ return `<div class="row ${cls}">`+order.slice(k,k+=n).map(i=>{const p=P[i],dim=cat&&!hit.includes(i);return `<article class="${dim?'dim':''}" style="flex:1 1 ${basis}px;min-width:0"><button type="button" class="tile" data-i="${i}"><img loading="lazy" src="${I(p.tile)}" alt="${esc(p.frames[0].alt)}"><span class="tl"><span class="t">${tt(p.title)}</span><span class="g">${esc(p.tag)}</span></span></button></article>`;}).join('')+'</div>';}).join('');
+ document.querySelectorAll('.cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+ document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-current',+t.dataset.i===a));
+}
+function setCat(c,scroll){
+ cat=CATKEYS.includes(c)?c:'';renderRows();
+ history.replaceState(null,'',location.pathname+location.search+(cat?'#'+cat:''));
+ if(scroll)$('index').scrollIntoView({behavior:'smooth',block:'start'});
+}
+renderRows();
 
 const VIDS=[];P.forEach((p,pi)=>p.frames.forEach((fr,fi)=>{if(fr.vimeo)VIDS.push({a:pi,f:fi,id:fr.vimeo,client:p.title,title:fr.film||'Film',poster:fr.src,ar:fr.ar,site:fr.site,label:p.title+' _ '+(fr.film||'film')});}));
 const PL=$('player'),PF=$('pframe'),PC=$('pcap');
@@ -503,6 +541,7 @@ function home(){
 document.addEventListener('click',e=>{
  if(e.target.closest('button,a,.tile')&&!e.target.closest('a.home'))stopAuto();
  if(e.target.closest('a.home')&&!(e.metaKey||e.ctrlKey||e.shiftKey)){e.preventDefault();home();return;}
+ const cb=e.target.closest('.cats button');if(cb){setCat(cb.dataset.c);return;}
  const tile=e.target.closest('.tile');if(tile){open(+tile.dataset.i,true);return;}
  if(e.target.closest('.pclose')){closeFilm();return;}
  if(e.target.closest('#pprev')){stepFilm(-1);return;}
@@ -517,6 +556,7 @@ document.addEventListener('click',e=>{
  else if(e.target.closest('#tfwd'))$('thumbs').scrollBy({left:$('thumbs').clientWidth*.8});
 });
 renderCaption();renderThumbs();renderStage();startAuto();
+{const h=location.hash.slice(1);if(CATKEYS.includes(h))setTimeout(()=>setCat(h,true),200);}
 </script>
 </body>
 </html>
