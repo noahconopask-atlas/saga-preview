@@ -339,6 +339,11 @@ const P=[
   credits:[['Title design','Noah Conopask'],['Writer and director','Noah Conopask'],['Score','Noah Conopask'],['Production company','Pillage Corp'],['Recognition','Best Horror Short, Indie Short Fest'],['','Official Selection, LA Shorts International Film Festival']],
   tile:'absorber-hi',fit:'contain',frames:[
   ['ab-1-title','Absorber main title over a dark desert horizon at sunrise'],['ab-2-sheet','End title sequence, contact sheet of all credit cards'],['ab-3-written','Written, directed and scored by Noah Conopask'],['ab-4-cast','Cast credit: Grant Narasin, Annika Ross'],['ab-5-dop','Director of photography Eric Ulbrich'],['ab-6-aerials','Aerials provided by Lithium Aerials, pilot Aaron Cohan'],['ab-7-pas','Production assistants credit'],['ab-8-track','Opening track The Siren by New Ruin'],['ab-9-pillage','A Pillage Corp production']]},
+ {n:'',title:'Absorber _ Teasers',tag:'Teasers',
+  desc:["Teasers for Absorber, Noah Conopask’s award-winning horror short.",
+   "Stills from the teaser films made to introduce Absorber ahead of its festival run, kept in the film’s cold blue palette."],
+  credits:[['Director','Noah Conopask'],['Production company','Pillage Corp']],
+  tile:'abt-tile',fit:'contain',frames:[['abt-1','Absorber teaser still, Blue dawn breaking behind a desert ridge'],['abt-2','Absorber teaser still, Extreme close-up of an eye in cold blue light'],['abt-3','Absorber teaser still, Glowing blue mass drifting in darkness with a flare of light'],['abt-4','Absorber teaser still, Blue forms parting around a dark channel'],['abt-5','Absorber teaser still, Cell-like blue surface lit from one edge'],['abt-6','Absorber teaser still, Blue ring of light around a dark center'],['abt-7','Absorber teaser still, Points of light caught in a blue current'],['abt-8','Absorber teaser still, Dark pool opening in glowing blue matter'],['abt-9','Absorber teaser still, Lights drifting through blue haze'],['abt-10','Absorber teaser still, Close-up of an eye, iris in pale blue'],['abt-11','Absorber teaser still, Cyan light through a crack in dark rock'],['abt-12','Absorber teaser still, Dark rift running through blue terrain']]},
  {n:'',title:'MISSIO _ Rad Drugz',tag:'Music video',
   desc:["Music video for MISSIO’s Rad Drugz, the first single from The Darker the Weather // The Better the Man.",
    "Noah directed a narrative video for the song with no dialogue, so the story plays out in images alone."],
@@ -378,7 +383,7 @@ const P=[
  {n:'11',title:'Logos',tag:'Brand identity',tile:'logo-nr',fit:'cover',frames:[['logo-nr','New Ruin logo'],['logo-absorber','Absorber wordmark'],['logo-leaf','Three-leaf mark'],['logo-noahtv','noah.tv logomark'],['logo-narita','Narita Records wordmark'],['logo-totality','Totality wordmark'],['logo-saltycat','Salty Cat Entertainment logo, a cat clawing through a guitar']]},
  {n:'12',title:'Merck Records _ Label Sleeve',tag:'Vinyl packaging',tile:'merck-tile',fit:'cover',frames:[['merck-1','Merck Records 12-inch sleeve, hand-drawn line work with a blue logo, front']]}
 ].map((p,i)=>({...p,n:String(i+1).padStart(2,'0'),frames:p.frames.map(f=>Array.isArray(f)?{src:I(f[0]),alt:f[1]}:{vimeo:f.vimeo||f.site,site:f.site,src:I(f.poster),alt:f.alt,film:f.film,ar:f.ar})}));
-const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,'wide'],[12,13,14,'narrow'],[15,16,17,18,'narrow']];
+const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,'wide'],[12,13,14,15,'narrow'],[16,17,18,19,'narrow']];
 const $=id=>document.getElementById(id);
 const tt=t=>t.split(' _ ').map(x=>`<span class="nw">${esc(x)}</span>`).join(' _ ');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -390,7 +395,7 @@ let a=START,f=0,frame=null,paused=false,swapT=null;
 const CATS={
  'American Symphony':['titles','identity'],'The Company':['titles'],'Cruel Black Dove':['packaging','identity','camera'],'Bullish':['commercial'],
  'New Ruin _ Website':['website','identity','studies'],'Salty Cat':['website','identity'],'Arctic Hospital':['packaging','video','identity'],'Narita Records':['packaging','identity'],
- 'Absorber':['titles','identity','studies'],'MISSIO':['video'],'New Ruin _ Slither':['packaging','studies'],'ASICS':['commercial'],
+ 'Absorber _ Teasers':['studies','camera'],'Absorber':['titles','identity','studies'],'MISSIO':['video'],'New Ruin _ Slither':['packaging','studies'],'ASICS':['commercial'],
  "REV'IT!":['commercial','camera'],'Anders Ilar':['packaging'],'Solomon Grey':['video','camera'],'Totality':['titles','identity'],'Nike':['commercial','camera'],
  'Logos':['identity'],'Merck Records':['packaging']};
 const catsOf=p=>{for(const k in CATS)if(p.title.startsWith(k))return CATS[k];return[];};
