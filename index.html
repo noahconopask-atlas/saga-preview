@@ -9,11 +9,22 @@
 <meta property="og:title" content="SAGA _ A Personal Studio Creating Visual Futures">
 <meta property="og:description" content="For Film, Brands + Culture. Noah Conopask, Los Angeles.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#141413">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
-:root{--bg:#141413;--fg:#ecebe6;--muted:#9a978f;--rule:#2c2c29;--well:#1d1d1b}
+:root{--bg:#141413;--fg:#ecebe6;--muted:#9a978f;--rule:#2c2c29;--well:#1d1d1b;--lede:#808080;--stage:#000;--hl:#404040}
+/* project palettes: when a project is open the whole site takes on its colors. Registered so the colors fade. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#141413}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#ecebe6}
+@property --muted{syntax:'<color>';inherits:true;initial-value:#9a978f}
+@property --rule{syntax:'<color>';inherits:true;initial-value:#2c2c29}
+@property --well{syntax:'<color>';inherits:true;initial-value:#1d1d1b}
+@property --lede{syntax:'<color>';inherits:true;initial-value:#808080}
+@property --stage{syntax:'<color>';inherits:true;initial-value:#000}
+@property --hl{syntax:'<color>';inherits:true;initial-value:#404040}
+:root{transition:--bg .8s ease,--fg .8s ease,--muted .8s ease,--rule .8s ease,--well .8s ease,--lede .8s ease,--stage .8s ease,--hl .8s ease}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Roboto Mono',ui-monospace,monospace;font-size:clamp(10px,.714vw,12px);line-height:1.6;font-weight:400;text-transform:uppercase;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}a:hover{opacity:.7}
@@ -22,14 +33,14 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,80px)}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:24px;padding-top:40px}
-.mark{display:inline-block;line-height:1}.mark img{display:inline-block;vertical-align:baseline;height:40px;width:auto}
+.mark{display:inline-block;line-height:1}.mark img{display:inline-block;vertical-align:baseline;height:40px;width:auto;background:var(--fg);-webkit-mask:url(img/saga-logo.png) center/contain no-repeat;mask:url(img/saga-logo.png) center/contain no-repeat;object-position:-9999px 0}
 .plogo{height:14px;width:auto;display:block}
 nav{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:4px;align-items:baseline}
 nav a{padding:14px 0}
 nav a.ig{align-self:center;display:flex;padding:14px 0 14px 2px}
 nav .sub{color:var(--muted);margin-right:14px}
 @font-face{font-family:'Alte Haas Grotesk';src:url(fonts/AlteHaasGrotesk.woff2) format('woff2');font-weight:400;font-display:swap}
-.lede{font-family:'Alte Haas Grotesk','Helvetica Neue',Arial,sans-serif;padding:96px 0 56px;margin:0;max-width:none;font-size:min(clamp(28px,3.4vw,46px),calc((100vw - 2 * clamp(20px,5vw,80px)) / 13));line-height:1.12;font-weight:400;letter-spacing:-.02em;text-transform:none;color:#808080}
+.lede{font-family:'Alte Haas Grotesk','Helvetica Neue',Arial,sans-serif;padding:96px 0 56px;margin:0;max-width:none;font-size:min(clamp(28px,3.4vw,46px),calc((100vw - 2 * clamp(20px,5vw,80px)) / 13));line-height:1.12;font-weight:400;letter-spacing:-.02em;text-transform:none;color:var(--lede)}
 
 /* viewer */
 #viewer{scroll-margin-top:24px}
@@ -41,7 +52,7 @@ nav .sub{color:var(--muted);margin-right:14px}
 .vclose[hidden]{display:none}
 .vclose:hover,.vclose:focus-visible{color:var(--fg)}
 @media (max-width:379px){.vclose .w{display:none}}
-.stage{position:relative;width:100%;overflow:hidden;background:#000;transition:opacity .35s ease}
+.stage{position:relative;width:100%;overflow:hidden;background:var(--stage);transition:opacity .35s ease}
 .stage.swap{opacity:0}
 .stage>img,.stage .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .stage .still{position:absolute;inset:0;width:100%;height:100%}
@@ -52,7 +63,7 @@ nav .sub{color:var(--muted);margin-right:14px}
 .stage .play{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none}
 .stage.live .play{opacity:0;pointer-events:none}
 .stage .play span{display:flex;align-items:center;justify-content:center}
-.stage .xf{position:absolute;inset:0;z-index:4;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.stage .xf{position:absolute;inset:0;z-index:4;background:var(--stage);opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 .stage .xf.on{opacity:1}
 .stage .xf>img,.stage .xf .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .stage .xf.cover>img,.stage .xf.cover .still img{object-fit:cover}
@@ -64,8 +75,8 @@ nav .sub{color:var(--muted);margin-right:14px}
 #thumbs::-webkit-scrollbar{display:none}
 .th{position:relative;flex:0 0 calc((100% - 96px)/9);min-width:96px;scroll-snap-align:start;opacity:.5;outline:1px solid transparent;outline-offset:3px;transition:opacity .2s}
 .th:hover{opacity:.8}
-.th[aria-current="true"]{opacity:1;outline-color:#404040}
-.th img{width:100%;object-fit:contain;background:#000}
+.th[aria-current="true"]{opacity:1;outline-color:var(--hl)}
+.th img{width:100%;object-fit:contain;background:var(--stage)}
 .th.cover img{object-fit:cover}
 .th .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
 .cap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-top:12px}
@@ -328,9 +339,12 @@ const P=[
    "For Arctic Hospital’s Citystream, Noah developed a visual world around the music through graphic design and moving image. The album artwork established its identity, while an accompanying experimental art film expanded that world through motion.",
    "The project reflects SAGA’s approach to music releases: developing the artwork and film together so they share a creative direction. The visualizer gives the listener another way into the record, extending the atmosphere of the music beyond its packaging."],
   credits:[['Design','Noah Conopask'],['Visualizer','Noah Conopask'],['Artist','Arctic Hospital (Eric Bray)'],['Label','Narita Records']],
+  theme:{bg:'#4ac6f0',fg:'#04263a',muted:'#0d4560',lede:'#0d4560',rule:'#3aaed6',well:'#3fb8e2',stage:'#3fb8e2',hl:'#04263a'},
   links:[['Apple Music','https://music.apple.com/us/album/citystream/192464288'],['Spotify','https://open.spotify.com/artist/75OjwSiJhBWDHEeASA446d'],['Bandcamp','https://arctichospital.bandcamp.com/album/citystream']],
   tile:'ah-cover-tile',fit:'cover',frames:[['ah2-1','Arctic Hospital, Citystream digipak front cover'],['ah2-2','Arctic Hospital, Citystream spine'],['ah2-3','Arctic Hospital, Citystream back cover and track list'],['ah2-4','Arctic Hospital, Citystream disc'],['ah2-5','Arctic Hospital, Citystream digipak opened'],{vimeo:'1244331872',poster:'ah-poster',alt:'Arctic Hospital, Cold Wrapper music promo',film:'Cold Wrapper'}]},
- {n:'06',title:'Narita Records _ Label Sleeve',tag:'Vinyl packaging',tile:'narita-sleeve',fit:'cover',frames:[['narita-sleeve','Narita Records 12-inch sleeve, front'],['narita-angle-front','Front of the Narita sleeve at an angle, wordmark, bamboo and the yellow label'],['narita-macro','Macro of the sleeve corner, halftone dots and the die-cut slit'],['narita-back-maroon','Narita sleeve back, maroon label in the die-cut window'],['narita-angle-back','Back of the Narita sleeve at an angle, liner text, barcode and the maroon label'],['narita-back-olive','Olive green back cover with the Narita wordmark, liner text and barcode'],['narita-coords','Green sleeve printed with the Narita coordinates 35N47 140E19'],['narita-graphic-detail','Detail of the curved die-cut edge with halftone dots and bamboo leaves'],['narita-halftone-detail','Detail of the front artwork, halftone grid, bamboo and the yellow label'],['narita-crescents','Green halftone pattern with purple crescents']]},
+ {n:'06',title:'Narita Records _ Label Sleeve',tag:'Vinyl packaging',
+  theme:{bg:'#838b59',fg:'#1c040c',muted:'#350719',lede:'#350719',rule:'#6f774a',well:'#767e4e',stage:'#767e4e',hl:'#e7ca3b'},
+  tile:'narita-sleeve',fit:'cover',frames:[['narita-sleeve','Narita Records 12-inch sleeve, front'],['narita-angle-front','Front of the Narita sleeve at an angle, wordmark, bamboo and the yellow label'],['narita-macro','Macro of the sleeve corner, halftone dots and the die-cut slit'],['narita-back-maroon','Narita sleeve back, maroon label in the die-cut window'],['narita-angle-back','Back of the Narita sleeve at an angle, liner text, barcode and the maroon label'],['narita-back-olive','Olive green back cover with the Narita wordmark, liner text and barcode'],['narita-coords','Green sleeve printed with the Narita coordinates 35N47 140E19'],['narita-graphic-detail','Detail of the curved die-cut edge with halftone dots and bamboo leaves'],['narita-halftone-detail','Detail of the front artwork, halftone grid, bamboo and the yellow label'],['narita-crescents','Green halftone pattern with purple crescents']]},
  {n:'07',title:'Absorber',tag:'Short film _ identity & main titles',
   desc:["Main title and end-credit design for Noah Conopask’s award-winning horror short.",
    "For Absorber, Noah extended his role as writer and director into the film’s main title and end credits. Designing these elements himself allowed him to carry the film’s sensibility into its typography and graphic presentation, treating the opening and closing as part of the same work.",
@@ -366,6 +380,7 @@ const P=[
    "The name Nightwidth suggested a meeting of lunar forms and measurement. Noah developed custom lettering that felt like moon boulders cut into measured sections, combining rounded mass with the precise divisions of a ruler.",
    "Drawing on 8-bit graphics and retro arcade minimalism, the typography paired celestial shapes with a heavy, geometric presence, echoing the ethereal atmosphere and booming weight of Anders Ilar’s techno."],
   credits:[['Design','Noah Conopask'],['Lettering','Noah Conopask'],['Artist','Anders Ilar'],['Label','Narita Records']],
+  theme:{bg:'#151933',fg:'#e8e6df',muted:'#8f91a6',lede:'#8f91a6',rule:'#262a48',well:'#0f1228',stage:'#0f1228',hl:'#e8e6df'},
   links:[['Spotify','https://open.spotify.com/album/4JTOB1bSYPcHjy5MtliN1q'],['Apple Music','https://music.apple.com/us/album/nightwidth/210451755'],['Tidal','https://listen.tidal.com/album/28013568'],['Bandcamp','https://andersilar.bandcamp.com/album/nightwidth']],
   tile:'ai-tile',fit:'cover',frames:[['ai-1','Nightwidth package, front cover'],['ai-2','Nightwidth package at an angle, with spine'],['ai-3','Nightwidth back cover with track list and credits'],['ai-4','Nightwidth spine with barcode'],['ai-5','Nightwidth opened, interior with disc'],['ai-6','Nightwidth disc, close detail'],['ai-7','Nightwidth stencil type and moon, close detail']]},
  {n:'',title:'Solomon Grey _ Firechild',tag:'Music video',
@@ -531,8 +546,14 @@ function markThumb(){
  const t=c.children[f];if(!t)return;const l=t.offsetLeft,r=l+t.offsetWidth;
  if(l<c.scrollLeft)c.scrollTo({left:l-4});else if(r>c.scrollLeft+c.clientWidth)c.scrollTo({left:r-c.clientWidth+4});
 }
+const TKEYS=['bg','fg','muted','rule','well','lede','stage','hl'],TMETA=document.querySelector('meta[name="theme-color"]');
+function applyTheme(p){ // an open project's palette takes over the site; the preview and closed state stay dark
+ const t=p&&p.theme,rs=document.documentElement.style;
+ TKEYS.forEach(k=>t&&t[k]?rs.setProperty('--'+k,t[k]):rs.removeProperty('--'+k));
+ TMETA.content=(t&&t.bg)||'#141413';
+}
 function renderCaption(){
- const p=P[a];$('ct').innerHTML=tt(p.title);$('cg').textContent=p.tag;const cr=$('cr');cr.textContent=p.cr||'';cr.hidden=!p.cr;
+ const p=P[a];applyTheme(auto||shut?null:p);$('ct').innerHTML=tt(p.title);$('cg').textContent=p.tag;const cr=$('cr');cr.textContent=p.cr||'';cr.hidden=!p.cr;
  $('counter').textContent=p.n+' / '+String(P.length).padStart(2,'0');
  $('vclose').hidden=auto||shut;
  const cs=$('case'),has=!auto&&!shut&&!!p.desc;cs.hidden=!has;
@@ -546,6 +567,7 @@ function show(nf){ // change frame within project, with a short fade
  swapT=setTimeout(()=>{f=nf;renderStage();markThumb();st.classList.remove('swap');},300);
 }
 function open(i,scroll,noFilm){
+ applyTheme(P[(i+P.length)%P.length]); // start the color fade with the image fade
  const st=$('stage');st.classList.add('swap');clearTimeout(swapT);
  swapT=setTimeout(()=>{a=(i+P.length)%P.length;f=0;renderCaption();renderThumbs();renderStage();st.classList.remove('swap');
   clearTimeout(filmT);if(!noFilm&&P[a].frames[0].vimeo)filmT=setTimeout(()=>openFilm(a,0),scroll?500:150);},300);
