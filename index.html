@@ -330,8 +330,7 @@ const THEMES={
  'Totality':{bg:'#dededd',fg:'#121212',muted:'#55555a',rule:'#c6c6c5',well:'#d3d3d2',stage:'#dededd',hl:'#121212'},
  'Nike':{bg:'#b8b2a6',fg:'#141311',muted:'#45413a',rule:'#a39d91',well:'#aea89c',hl:'#141311'},
  'Logos':{bg:'#f2f2f0',fg:'#0d0d0d',muted:'#5e5e5a',rule:'#dcdcda',well:'#e8e8e6',stage:'#e1e1e1',hl:'#0d0d0d'},
- 'Merck Records':{bg:'#dfe1e4',fg:'#111214',muted:'#555a62',rule:'#c9ccd0',well:'#d4d7db',stage:'#c8cacd',hl:'#3466c9'},
- 'Salty Cat':{bg:'#f08a24',fg:'#141006',muted:'#47290a',rule:'#d9781a',well:'#e8801c',stage:'#f08a24',hl:'#141006'}};
+ 'Merck Records':{bg:'#dfe1e4',fg:'#111214',muted:'#555a62',rule:'#c9ccd0',well:'#d4d7db',stage:'#c8cacd',hl:'#3466c9'}};
 const themeOf=t=>{for(const k in THEMES)if(t.startsWith(k))return THEMES[k];};
 const P=[
  {n:'01',title:'American Symphony',tag:'Film identity & main titles',
@@ -417,14 +416,8 @@ const P=[
   tile:'nike',fit:'contain',aspect:'16 / 9',frames:[{vimeo:'65887524',poster:'nike',alt:'Nike, Be Great, three runners sprinting down a city street',film:'Be Great'}]},
  {n:'11',title:'Logos',tag:'Brand identity',tile:'logo-nr',fit:'cover',frames:[['logo-nr','New Ruin logo'],['logo-absorber','Absorber wordmark'],['logo-leaf','Three-leaf mark'],['logo-noahtv','noah.tv logomark'],['logo-narita','Narita Records wordmark'],['logo-totality','Totality wordmark'],['logo-saltycat','Salty Cat Entertainment logo, a green-eyed black cat peeking over the lettering']]},
  {n:'12',title:'Merck Records _ Label Sleeve',tag:'Vinyl packaging',tile:'merck-tile',fit:'cover',frames:[['merck-1','Merck Records 12-inch sleeve, hand-drawn line work with a blue logo, front']]},
- {n:'',title:'Salty Cat Entertainment _ Website',tag:'Identity & website',
-  desc:["Identity and website design for Salty Cat Entertainment, the owner-run production company in Annapolis, Maryland, behind Back Channel Fest.",
-   "The design draws on gig posters and photocopied flyers. Cat scratches cut through the heavy type, and torn paper edges run between the sections. The site is currently in development."],
-  credits:[['Design','Noah Conopask'],['Client','Salty Cat Entertainment'],['Status','In development'],['Year','2026']],
-  tile:'sc-tile',fit:'cover',frames:[
-  ['sc-1','Salty Cat Entertainment homepage, The company behind Back Channel Fest in scratched, photocopied black type'],['sc-2','A new current in rock, in oversized black type on yellow'],['sc-3','Booking the bands is part of the job, with an orange subhead on grimy paper'],['sc-4','Partners, Artists, Investors in scratched black type on orange between torn paper edges'],['sc-5','Meet Solo, with four snapshots of a black and white cat on orange'],['sc-6','Salty Cat logo over Come talk to us in orange-red, with green cat eyes behind it']]},
 ].map((p,i)=>({...p,theme:themeOf(p.title),n:String(i+1).padStart(2,'0'),frames:p.frames.map(f=>Array.isArray(f)?{src:I(f[0]),alt:f[1]}:{vimeo:f.vimeo||f.site,site:f.site,src:I(f.poster),alt:f.alt,film:f.film,ar:f.ar})}));
-const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,'wide'],[12,13,14,15,'narrow'],[16,17,18,19,'narrow']];
+const ROWS=[[0,1,2,3,'narrow'],[4,5,'wide'],[6,7,8,9,'narrow'],[10,11,'wide'],[12,13,14,15,'narrow'],[16,17,18,'narrow']];
 const $=id=>document.getElementById(id);
 const tt=t=>t.split(' _ ').map(x=>`<span class="nw">${esc(x)}</span>`).join(' _ ');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -435,7 +428,7 @@ let a=START,f=0,frame=null,paused=false,swapT=null;
 // Work types for the filter above the grid. A project can sit in more than one.
 const CATS={
  'American Symphony':['titles','identity'],'The Company':['titles'],'Cruel Black Dove':['packaging','identity','camera'],'Bullish':['commercial'],
- 'New Ruin _ Website':['website','identity','studies'],'Salty Cat':['website','identity'],'Arctic Hospital':['packaging','video','identity'],'Narita Records':['packaging','identity'],
+ 'New Ruin _ Website':['website','identity','studies'],'Arctic Hospital':['packaging','video','identity'],'Narita Records':['packaging','identity'],
  'Absorber _ Teasers':['studies','camera'],'Absorber':['titles','identity','studies'],'MISSIO':['video'],'New Ruin _ Slither':['packaging','studies'],'ASICS':['commercial'],
  "REV'IT!":['commercial','camera'],'Anders Ilar':['packaging'],'Solomon Grey':['video','camera'],'Totality':['titles','identity'],'Nike':['commercial','camera'],
  'Logos':['identity'],'Merck Records':['packaging']};
