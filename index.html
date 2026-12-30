@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/AlteHaasGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<title>SAGA _ A Personal Studio Creating Visual Futures</title>
-<meta name="description" content="Saga is Noah Conopask's design and moving-image studio in Los Angeles. A Personal Studio Creating Visual Futures. For Film, Brands + Culture.">
-<meta property="og:title" content="SAGA _ A Personal Studio Creating Visual Futures">
-<meta property="og:description" content="For Film, Brands + Culture. Noah Conopask, Los Angeles.">
+<title>SAGA _ Creative Studio, Los Angeles</title>
+<meta name="description" content="Saga is Noah Conopask's creative studio in Los Angeles. Identity, print, packaging, motion, websites, live action, sound and social.">
+<meta property="og:title" content="SAGA _ Creative Studio, Los Angeles">
+<meta property="og:description" content="Identity, print, packaging, motion, websites, live action, sound, social. Noah Conopask, Los Angeles.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#141413">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<script>try{const m=localStorage.getItem('saga-mode');if(m==='light'||m==='grey')document.documentElement.dataset.mode=m}catch(e){}</script>
 <style>
 :root{--bg:#141413;--fg:#ecebe6;--muted:#9a978f;--rule:#2c2c29;--well:#1d1d1b;--lede:#808080;--stage:#000;--hl:#404040}
 /* project palettes: when a project is open the whole site takes on its colors. Registered so the colors fade. */
@@ -25,6 +26,18 @@
 @property --stage{syntax:'<color>';inherits:true;initial-value:#000}
 @property --hl{syntax:'<color>';inherits:true;initial-value:#404040}
 :root{transition:--bg .8s ease,--fg .8s ease,--muted .8s ease,--rule .8s ease,--well .8s ease,--lede .8s ease,--stage .8s ease,--hl .8s ease}
+:root{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light;--bg:#fff;--fg:#141413;--muted:#6b6964;--rule:#dcdcd8;--well:#efefec;--lede:#808080;--stage:#000;--hl:#a8a8a4}
+:root[data-mode=grey]{color-scheme:light;--bg:#969694;--fg:#0d0d0d;--muted:#2a2a28;--rule:#828280;--well:#8b8b89;--lede:#2f2f2d;--stage:#000;--hl:#0d0d0d}
+/* white / grey / black switch, plus a random color square, stacked: lower left on wide screens, top right on small ones */
+.mode{display:flex;flex-direction:column;align-self:center;margin-left:14px}
+.mode button{width:36px;height:24px;display:flex;align-items:center;justify-content:flex-end}
+.mode i{width:16px;height:16px;border:1px solid var(--fg);background:#fff}
+.mode [data-m=grey] i{background:#969694}
+.mode [data-m=dark] i{background:#000}
+@media (min-width:1040px){.mode{position:fixed;left:10px;bottom:10px;z-index:40;margin:0}.mode button{height:18px;justify-content:center}.mode i{width:14px;height:14px}}
+@media (max-width:1039px){header{position:relative}.mode{position:absolute;right:0;top:38px;margin:0}}
+@media (min-width:601px) and (max-width:1039px){nav{margin-right:50px}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Roboto Mono',ui-monospace,monospace;font-size:clamp(10px,.714vw,12px);line-height:1.6;font-weight:400;text-transform:uppercase;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}a:hover{opacity:.7}
@@ -40,6 +53,7 @@ nav a{padding:14px 0}
 nav a.ig{align-self:center;display:flex;padding:14px 0 14px 2px}
 nav .sub{color:var(--muted);margin-right:14px}
 @font-face{font-family:'Alte Haas Grotesk';src:url(fonts/AlteHaasGrotesk.woff2) format('woff2');font-weight:400;font-display:swap}
+.lede .disc{display:block;text-wrap:balance}
 .lede{font-family:'Alte Haas Grotesk','Helvetica Neue',Arial,sans-serif;padding:96px 0 56px;margin:0;max-width:none;font-size:min(clamp(28px,3.4vw,46px),calc((100vw - 2 * clamp(20px,5vw,80px)) / 13));line-height:1.12;font-weight:400;letter-spacing:-.02em;text-transform:none;color:var(--lede)}
 
 /* viewer */
@@ -131,6 +145,7 @@ article.dim:hover{opacity:.7}
 .oprose p{margin:0}
 .ofacts{margin:0;display:flex;flex-direction:column;gap:4px}
 .ofacts div,.weeks li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px}
+.omake{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.omake li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px}.omake li span:first-child{color:var(--muted)}
 .ofacts dt,.weeks .wl,.addons .ap{color:var(--muted)}
 .ofacts dd{margin:0}
 .weeks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:40px}
@@ -158,7 +173,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 footer div{display:flex;flex-wrap:wrap;gap:28px}
 /* screening room */
 body.screening{overflow:hidden}
-.player{position:fixed;inset:0;z-index:50;background:#0c0c0b;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.player{--fg:#ecebe6;--muted:#9a978f;color:var(--fg);position:fixed;inset:0;z-index:50;background:#0c0c0b;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
 .player.on{opacity:1;visibility:visible;transition:opacity .6s ease}
 .ptop .home{justify-self:start;line-height:0}
 .ptop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:15px 14px}
@@ -191,10 +206,11 @@ body.screening{overflow:hidden}
 <a href="#about">About</a>
 <a href="mailto:hello@saga.art">Contact</a>
 <a class="ig" href="https://www.instagram.com/saga.art.studio/" target="_blank" rel="noopener" aria-label="Saga on Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+<div class="mode" role="group" aria-label="Background"><button type="button" data-m="light" aria-label="White background"><i></i></button><button type="button" data-m="grey" aria-label="Grey background"><i></i></button><button type="button" data-m="dark" aria-label="Black background"><i></i></button><button type="button" data-m="random" aria-label="Random color scheme"><i></i></button></div>
 </nav>
 </header>
 
-<p class="lede"><span class="nw">A Personal Studio</span> <span class="nw">Creating Visual Futures.</span><br><span class="nw">For Film, Brands + Culture.</span></p>
+<p class="lede"><span class="disc">Identity, print, packaging, motion, websites, <span class="nw">live action</span>, sound, social.</span></p>
 
 <section id="viewer" aria-label="Featured project">
 <div class="vbar">
@@ -235,9 +251,16 @@ body.screening{overflow:hidden}
 <section id="offer" aria-label="Offer">
 <h2>Offer</h2>
 <div>
+<div class="oprose sans">
+<p>Start with one piece or hand us all of it. Either way, the same person leads the work.</p>
+</div>
+</div>
+<h3>What we make</h3>
+<ul class="omake"><li><span>Brand</span><span>Identity, logotype, type and color, guidelines</span></li><li><span>Print</span><span>Packaging, record sleeves</span></li><li><span>Motion</span><span>Main titles, animated logos, motion systems</span></li><li><span>Film</span><span>Live action, commercials, launch films, music videos</span></li><li><span>Digital</span><span>Websites, social content</span></li><li><span>Sound</span><span>Sound marks, original score</span></li></ul>
+<h3>Start here</h3>
+<div>
 <p class="otitle sans">The Saga Identity</p>
 <div class="oprose sans">
-<p>Saga is a team led by an Emmy-nominated, multi-award-winning director and designer. We make identities that move and sound.</p>
 <p>A complete identity with an animated logo and a sound mark, finished in three weeks for a fixed fee. For companies about to launch or relaunch: AI and software, games, sport and performance, entertainment.</p>
 </div>
 </div>
@@ -266,19 +289,19 @@ body.screening{overflow:hidden}
 <h3>Start a project</h3>
 <div class="octa">
 <div class="oprose sans"><p>Send a few references you love. Add a line about what the company does and when it launches. If it looks like a fit, we set up a call.</p></div>
-<a class="btn" href="mailto:hello@saga.art?subject=Saga%20Identity%20inquiry&amp;body=Name%3A%0D%0ACompany%3A%0D%0ALaunch%20date%3A%0D%0AReferences%20(links)%3A%0D%0AWhat%20the%20company%20does%3A%0D%0A">Email hello@saga.art ↗</a>
+<a class="btn" href="mailto:hello@saga.art?subject=Saga%20inquiry&amp;body=Name%3A%0D%0ACompany%3A%0D%0ALaunch%20date%3A%0D%0AReferences%20(links)%3A%0D%0AWhat%20the%20company%20does%3A%0D%0A">Email hello@saga.art ↗</a>
 </div>
 </section>
 
 <section id="about" aria-label="About">
 <h2>About</h2>
 <div class="intro">
-<p>Saga is the creative studio of Noah Conopask, a director and designer in Los Angeles. It makes identities for films and music: main titles, logotypes, packaging and the pieces that move.</p>
-<p>Noah also directs, shoots, edits and scores, so a Saga identity can have motion and sound from the start. Most projects are small and close to the artist.</p>
-<p>Noah started out as a graphic designer. Twenty-five years later, after directing for some of the world’s best-known brands, including BMW, Nike, Adidas, HOKA and Under Armour, he has come full circle back to design and brings that experience to every Saga project. His directing work is at <a href="https://noah.tv" target="_blank" rel="noopener">noah.tv</a>.</p>
+<p>Saga is a creative studio that can make everything a brand needs. That means the logo and the packaging, the website and the film, and the social that follows.</p>
+<p>It’s led by Noah Conopask, an Emmy-nominated director and designer in Los Angeles. He started in graphic design and moved into motion and main titles, then into directing. Over more than 20 years he has worked in nearly every format a brand uses.</p>
+<p>As a director he has worked for BMW, Nike, Adidas, HOKA and Under Armour. That work is at <a href="https://noah.tv" target="_blank" rel="noopener">noah.tv</a>.</p>
 </div>
 <div class="cv">
-<h3>Services</h3><ul><li><span></span><span>Brand identity</span></li><li><span></span><span>Main titles</span></li><li><span></span><span>Packaging</span></li><li><span></span><span>Motion and sound</span></li></ul>
+<h3>Services</h3><ul><li><span>Brand</span><span>Identity, logotype, type and color, guidelines</span></li><li><span>Print</span><span>Packaging, record sleeves</span></li><li><span>Motion</span><span>Main titles, animated logos, motion systems</span></li><li><span>Film</span><span>Live action, commercials, launch films, music videos</span></li><li><span>Digital</span><span>Websites, social content</span></li><li><span>Sound</span><span>Sound marks, original score</span></li></ul>
 <h3>Studios</h3><ul><li><span>2026 - Present</span><span>ArtClass, Los Angeles _ Director</span></li><li><span>2021 - 2026</span><span>DOMO, Los Angeles _ Director</span></li><li><span>2018 - 2021</span><span>Bullitt, Los Angeles _ Director</span></li><li><span>2012 - 2018</span><span>The Sweetshop, Los Angeles _ Director</span></li><li><span>2008 - 2012</span><span>Shilo, New York _ Associate Creative Director</span></li><li><span>2003 - 2008</span><span>Digital Kitchen, Chicago _ Associate Creative Director</span></li></ul>
 <h3>Selected Work</h3><ul><li><span>2026</span><span>Absorber _ Identity & main titles</span></li><li><span>2023</span><span>American Symphony _ Main titles _ Netflix</span></li><li><span>2020</span><span>The Reason _ Film _ REV'IT!</span></li><li><span>2007</span><span>The Company _ Main titles _ TNT</span></li></ul>
 <h3>Recognition</h3><ul><li><span>2026</span><span>Best Horror Short _ Indie Short Fest _ Absorber</span></li><li><span>2026</span><span>Official Selection _ LA Shorts International Film Festival _ Absorber</span></li><li><span>2021</span><span>Webby Honoree _ Branded Sports Content _ The Reason</span></li><li><span>2020</span><span>Best Documentary Short _ Los Angeles Film Awards _ The Reason</span></li><li><span>2020</span><span>Best Commercial _ Top Shorts</span></li><li><span>2008</span><span>Emmy Nomination _ Outstanding Main Title Design _ The Company</span></li><li><span></span><span>Gold _ Ciclope Festival _ BBC Commonwealth Games</span></li><li><span></span><span>Clio Awards</span></li><li><span></span><span>CAANZ AXIS Awards</span></li></ul>
@@ -562,10 +585,39 @@ function markThumb(){
 }
 const TKEYS=['bg','fg','muted','rule','well','lede','stage','hl'],TMETA=document.querySelector('meta[name="theme-color"]');
 function applyTheme(p){ // an open project's palette takes over the site; the preview and closed state stay dark
- const t=p&&p.theme,rs=document.documentElement.style;
+ const t=(p&&p.theme)||RAND,rs=document.documentElement.style;
  TKEYS.forEach(k=>{const v=t&&(t[k]||(k==='lede'&&t.muted));v?rs.setProperty('--'+k,v):rs.removeProperty('--'+k);});
- TMETA.content=(t&&t.bg)||'#141413';
+ TMETA.content=(t&&t.bg)||({light:'#ffffff',grey:'#969694'}[document.documentElement.dataset.mode]||'#141413');
 }
+// white / grey / black: remembered per visitor. Over an open project it replaces that project's palette until the next one opens.
+// random: every click draws a new scheme. The square shows the background color the next click will bring.
+let RAND=null,nextRand=null,lastHue=Math.random()*360;
+const lin=(L,C,h)=>{const a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];};
+function col(L,C,h){ // OKLCH to hex, easing the saturation down until the color exists on screen
+ let c=lin(L,C,h);while(C>0&&c.some(v=>v<-.0005||v>1.0005)){C=Math.max(0,C-.005);c=lin(L,C,h);}
+ return '#'+c.map(v=>{v=Math.min(1,Math.max(0,v));return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)).toString(16).padStart(2,'0');}).join('');
+}
+const lum=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+const ratio=(x,y)=>{const a=lum(x),b=lum(y);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05);};
+function scheme(){
+ const R=(a,b)=>a+Math.random()*(b-a),h=lastHue=(lastHue+R(60,300))%360;
+ const [L,C]=[[R(.2,.36),R(.04,.14)],[R(.68,.8),R(.09,.2)],[R(.88,.95),R(.03,.09)]][Math.floor(Math.random()*3)];
+ const h2=(h+[30,120,150,180,210,240][Math.floor(Math.random()*6)]+R(-12,12))%360,bg=col(L,C,h),up=L<.5?1:-1;
+ const text=(min,c,hue)=>{for(let l=L;l>0&&l<1;l+=up*.01){const x=col(l,c,hue);if(ratio(x,bg)>=min)return x;}return up>0?'#ffffff':'#000000';}; // step away from the background until it reads
+ return{bg,fg:text(8,.07,h2),muted:text(4.7,.07,h),lede:text(up>0?6:3.4,.17,h2),rule:col(L+up*.08,C*.8,h),well:col(L-.03,C,h),hl:text(3.4,.17,h2)};
+}
+function armRandom(){nextRand=scheme();document.querySelector('.mode [data-m=random] i').style.background=nextRand.bg;}
+armRandom();
+function setMode(m){
+ if(m==='random'){RAND=nextRand;armRandom();applyTheme(null);document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));return;}
+ RAND=null;
+ document.documentElement.dataset.mode=m;applyTheme(null);
+ document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ try{localStorage.setItem('saga-mode',m);}catch(e){}
+}
+document.querySelector('.mode').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
+document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',(document.documentElement.dataset.mode||'dark')===b.dataset.m));
 function renderCaption(){
  const p=P[a];applyTheme(auto||shut?null:p);$('ct').innerHTML=tt(p.title);$('cg').textContent=p.tag;const cr=$('cr');cr.textContent=p.cr||'';cr.hidden=!p.cr;
  $('counter').textContent=p.n+' / '+String(P.length).padStart(2,'0');
